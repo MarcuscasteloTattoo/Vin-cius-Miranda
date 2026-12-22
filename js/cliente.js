@@ -61,6 +61,7 @@ const CLIENTE = {
     { img: "assets/projeto-3.webp", pt: ["Mandala geométrica", "Projeto grande com pontilhismo e precisão em cada detalhe.", "Mandala geométrica em projeto grande de coxa"] },
     { img: "assets/projeto-4.webp", pt: ["Antebraço geométrico", "Linhas firmes e espaço negativo para um desenho leve e marcante.", "Tatuagem geométrica blackwork em antebraço"] },
     { img: "assets/projeto-5.webp", pt: ["Ornamental de esterno", "Delicadeza e simetria pensadas para a anatomia do corpo.", "Tatuagem ornamental delicada no colo e esterno"] },
+    { img: "assets/galeria-03.webp", pt: ["Nuca com lua crescente", "Ornamental em preto que se abre sobre os ombros.", "Tatuagem ornamental com lua crescente na nuca"] },
   ],
 
   /* REGRA: nenhuma foto do carrossel se repete aqui; só o retrato do Vinícius aparece duas vezes (topo e Sobre) */
@@ -68,10 +69,10 @@ const CLIENTE = {
   portfolio: [
     { img: "assets/trabalho-costas.webp", pt: "Tatuagem ornamental simétrica em preto, da nuca ao meio das costas" },
     { img: "assets/trabalho-feiticeira.webp", pt: "Feiticeira com coroa de galhos segurando um coração, em preto e vermelho no antebraço" },
-    { img: "assets/galeria-03.webp", pt: "Tatuagem ornamental com lua crescente na nuca" },
+    { img: "assets/trabalho-adaga.webp", pt: "Adaga com olho e ornamentos simétricos no colo, em preto" },
     { img: "assets/galeria-04.webp", pt: "Tubarão em preto e cinza nas costas" },
     { img: "assets/galeria-05.webp", pt: "Projeto autoral em vermelho no braço" },
-    { img: "assets/projeto-6.webp", pt: "Tatuagem ornamental de mão e pulso com fases da lua" },
+    { img: "assets/trabalho-mao.webp", pt: "Tatuagem ornamental de mão e pulso com fases da lua" },
   ],
 
   /* ---------- 6. AVALIAÇÕES DO GOOGLE ---------- */
