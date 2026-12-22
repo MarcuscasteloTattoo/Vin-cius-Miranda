@@ -1,7 +1,7 @@
 /* ==========================================================
    DADOS DO CLIENTE: VinINK Tattoo
    {marca}, {artista} e {cidade} são preenchidos sozinhos nos textos.
-   PENDENTE antes de publicar: whatsapp.
+   PENDENTE: webhook (planilha de leads), que libera o evento Lead.
    ========================================================== */
 const CLIENTE = {
   /* ---------- 1. IDENTIDADE ---------- */
@@ -19,13 +19,18 @@ const CLIENTE = {
 
   /* ---------- 2. CONTATO ---------- */
   instagram: "vinink.art",
-  /* PENDENTE: número com 55 e DDD, só dígitos, ex.: "5531999999999".
+  /* número com 55 e DDD, só dígitos, ex.: "5531999999999".
      Vazio = o botão final do formulário fica escondido */
-  whatsapp: "",
+  whatsapp: "553193654535",
   /* primeira linha da mensagem que abre no WhatsApp; as respostas vêm logo abaixo */
   mensagemWhatsapp: { pt: "Gostaria de fazer um orçamento" },
   exemploTelefone: "(31) 99999-9999",
-  /* opcional: endereço que recebe as respostas do formulário (Make, n8n, Zapier). Vazio = não envia nada */
+
+  /* ---------- TRACKING ---------- */
+  /* Meta Pixel da VinINK (só dígitos). Ao trocar, mude também no <noscript> do index.html */
+  pixel: "1837744803942829",
+  /* PENDENTE: URL do Aplicativo da Web (Apps Script) que grava na planilha.
+     Vazio = nada é gravado e o evento Lead não dispara, porque não há confirmação de envio */
   webhook: "",
 
   /* ---------- 3. ENDEREÇO ---------- */

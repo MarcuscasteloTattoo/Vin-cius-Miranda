@@ -1,7 +1,7 @@
 # VinINK Tattoo — site
 
 Site estático (HTML, CSS e JavaScript puro), sem instalação e sem dependências.
-**Falta preencher em `js/cliente.js` antes de publicar:** `whatsapp` (55 + DDD + número). Quando houver endereço completo, preencha também `mapaBusca` para o mapa aparecer.
+**Falta preencher em `js/cliente.js`:** `webhook` (URL da planilha de leads). Sem ele, o evento `Lead` não dispara. Quando houver endereço completo, preencha também `mapaBusca` para o mapa aparecer.
 
 ## Trocar de cliente
 
@@ -36,9 +36,19 @@ A seção fica escondida enquanto `avaliacoes` estiver vazia em `js/cliente.js`.
 
 Estilo → ideia → contato → resumo. No fim, abre o WhatsApp do Vinícius com a mensagem e as respostas já escritas.
 
-- `webhook` vazio: as respostas não saem do navegador. Preenchido: são enviadas quando a pessoa chega ao resumo.
-  Campos: `estilo`, `ideia`, `nome`, `sobrenome`, `telefone`, `email`, `idioma`, `pagina`.
-- Não há Pixel nem Analytics. Para ligar, cole o código no `<head>` e chame `fbq(...)` ou `gtag(...)` em `track()`, no `js/main.js`.
+## Tracking (padrão Castelo Ads)
+
+| Evento | Quando dispara |
+|---|---|
+| `PageView` | ao abrir a página |
+| `Contact` | no clique do botão do WhatsApp |
+| `Lead` | uma vez, depois que a planilha confirma que gravou o formulário completo |
+
+- `pixel` e `webhook` ficam em `js/cliente.js`. O código é o `js/tracking.js`.
+- O `Lead` leva o mesmo `event_id` gravado na planilha, para deduplicar com o servidor.
+- Se a planilha falhar, o WhatsApp abre mesmo assim, mas sem `Lead`.
+- O mesmo navegador não gera outro `Lead` por 24 horas. Para testar de novo, use uma janela anônima.
+- Nunca coloque o token da Meta nos arquivos do site: ele fica só nas propriedades do Apps Script.
 
 ## Idioma
 

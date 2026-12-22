@@ -34,6 +34,7 @@ const TEXTOS = {
       errPhone: "Digite um telefone válido.",
       errEmail: "Digite um e-mail válido.",
       doneTitle: "Tudo pronto, {name}!",
+      enviando: "Só um instante, estamos registrando suas respostas...",
       doneText: "Confira suas respostas e toque no botão abaixo para enviar tudo pelo WhatsApp.",
       cta: "Enviar no WhatsApp",
       copy: "Copiar mensagem",

@@ -188,7 +188,7 @@ $("reviews").addEventListener("click", (e) => {
    1) estilo  2) ideia  3) contato  4) resumo + botão que abre o WhatsApp com a mensagem pronta. */
 (function () {
   const box = $("qf"), TOTAL = 3;
-  const st = { step: 0, style: null, idea: "", first: "", last: "", phone: "", email: "", sent: false, dir: "next", started: false };
+  const st = { step: 0, style: null, idea: "", first: "", last: "", phone: "", email: "", dir: "next", envio: "" };
   const F = () => L.qf;
   const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
   const phoneOk = (v) => { const d = v.replace(/\D/g, ""); return d.length >= 7 && d.length <= 15 && /^[\d\s()+.-]+$/.test(v.trim()); };
@@ -224,9 +224,9 @@ $("reviews").addEventListener("click", (e) => {
         field("email", f.email, "email", st.email, true, 'autocomplete="email" maxlength="80"') +
         `</div><div class="qf-nav"><button type="button" class="qf-back" data-go="back">${esc(f.back)}</button><button type="button" class="qf-btn" data-go="next">${esc(f.finish)}</button></div>`;
     } else {
-      h += `<h3 class="qf-q" tabindex="-1">${esc(fmt(f.doneTitle, { name: st.first.trim() }))}</h3><p class="qf-text">${esc(f.doneText)}</p>` +
+      h += `<h3 class="qf-q" tabindex="-1">${esc(fmt(f.doneTitle, { name: st.first.trim() }))}</h3><p class="qf-text">${esc(st.envio === "enviando" ? f.enviando : f.doneText)}</p>` +
         `<pre class="qf-msg" id="qf-msg">${esc(message())}</pre>` +
-        `<a class="btn-cta" id="cta" href="${esc(waLink())}" target="_blank" rel="noopener noreferrer"${site.whatsapp ? "" : " hidden"}><svg aria-hidden="true"><use href="#i-chat"/></svg><span>${esc(f.cta)}</span></a>` +
+        `<a class="btn-cta" id="cta" href="${esc(waLink())}" target="_blank" rel="noopener noreferrer"${site.whatsapp && st.envio !== "enviando" ? "" : " hidden"}><svg aria-hidden="true"><use href="#i-chat"/></svg><span>${esc(f.cta)}</span></a>` +
         `<div class="qf-nav qf-after"><button type="button" class="qf-back" data-go="edit">${esc(f.edit)}</button><button type="button" class="qf-link" data-go="copy">${esc(f.copy)}</button></div><p class="qf-ok" id="qf-ok" role="status"></p>`;
     }
     box.innerHTML = `<div class="qf-step${focus && !reduced ? " qf-in-" + st.dir : ""}">${h}</div>`;
@@ -246,14 +246,28 @@ $("reviews").addEventListener("click", (e) => {
     }
     return true;
   }
-  /* sem rastreamento: para ligar, chame fbq(...) ou gtag(...) aqui dentro */
-  function track() {}
-  window.qfTrack = track;
-  /* envia as respostas só se CLIENTE.webhook estiver preenchido; uma falha no envio não trava o formulário */
-  function send() {
-    if (!site.webhook) return;
-    const dados = { estilo: F().styles[st.style], ideia: st.idea.trim(), nome: st.first.trim(), sobrenome: st.last.trim(), telefone: st.phone.trim(), email: st.email.trim(), idioma: L.lang, pagina: location.href };
-    fetch(site.webhook, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(dados) }).catch(() => {});
+  const cat = () => ({ content_name: "Orçamento de tatuagem", content_category: F().styles[st.style] });
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function postar(dados) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+    try { const r = await fetch(site.webhook, { method: "POST", body: new URLSearchParams(dados), signal: c.signal }); return r.ok && (await r.json()).ok === true; }
+    catch (_) { return false; } finally { clearTimeout(t); }
+  }
+  /* grava na planilha e só então dispara o Lead e libera o WhatsApp.
+     Se a gravação falhar, o WhatsApp é liberado mesmo assim, mas SEM Lead. */
+  async function send() {
+    if (!site.webhook) { st.envio = "livre"; return; }
+    st.envio = "enviando";
+    st.id = st.id || TRK.novoId();
+    const vez = st.vez = (st.vez || 0) + 1, info = cat();
+    const dados = { nome: st.first.trim(), sobrenome: st.last.trim(), telefone: st.phone.trim(), email: st.email.trim(), estilo: F().styles[st.style], ideia: st.idea.trim(),
+      ...TRK.dados(), event_id: st.id, lead_repetido: TRK.leadRecente() ? "1" : "" };
+    let ok = await postar(dados);
+    if (!ok) { await espera(1500); ok = await postar(dados); } /* o mesmo event_id impede linha duplicada */
+    if (ok) TRK.lead(st.id, info);
+    if (vez !== st.vez) return;
+    st.envio = ok ? "ok" : "falhou";
+    if (st.step === TOTAL) render(false);
   }
   async function copy() {
     const t = message(); let ok = false;
@@ -264,7 +278,7 @@ $("reviews").addEventListener("click", (e) => {
   }
   function go(dir) {
     st.dir = dir === "next" ? "next" : "back";
-    if (dir === "next") { if (!valid()) return; if (!st.started) { st.started = true; track("form_start"); } st.step++; track("form_step", { step: st.step }); if (st.step === TOTAL) send(); }
+    if (dir === "next") { if (!valid()) return; st.step++; if (st.step === TOTAL) send(); }
     else if (dir === "back") st.step = Math.max(0, st.step - 1);
     else if (dir === "edit") st.step = 0;
     render(true);
@@ -275,9 +289,7 @@ $("reviews").addEventListener("click", (e) => {
     if (o) { st.style = +o.dataset.i; box.querySelectorAll(".qf-opt").forEach((b) => b.setAttribute("aria-checked", String(b === o))); err("style", ""); setTimeout(() => { if (st.step === 0) go("next"); }, 220); return; }
     const g = e.target.closest("[data-go]");
     if (g) { if (g.dataset.go === "copy") copy(); else go(g.dataset.go); return; }
-    if (e.target.closest("#cta")) { /* registra a conversão (track está vazio) */
-      if (!st.lead) { st.lead = true; track("lead", { content_name: "WhatsApp", content_category: F().styles[st.style] }); }
-    }
+    if (e.target.closest("#cta")) TRK.evento("Contact", { content_name: "WhatsApp" });
   });
   box.addEventListener("input", (e) => { const k = e.target.id.replace("qf-", ""); if (k in st) { st[k] = e.target.value; if (e.target.getAttribute("aria-invalid") === "true") err(k, ""); } });
   box.addEventListener("keydown", (e) => {
