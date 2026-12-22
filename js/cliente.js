@@ -61,7 +61,6 @@ const CLIENTE = {
     { img: "assets/projeto-3.webp", pt: ["Mandala geométrica", "Projeto grande com pontilhismo e precisão em cada detalhe.", "Mandala geométrica em projeto grande de coxa"] },
     { img: "assets/projeto-4.webp", pt: ["Antebraço geométrico", "Linhas firmes e espaço negativo para um desenho leve e marcante.", "Tatuagem geométrica blackwork em antebraço"] },
     { img: "assets/projeto-5.webp", pt: ["Ornamental de esterno", "Delicadeza e simetria pensadas para a anatomia do corpo.", "Tatuagem ornamental delicada no colo e esterno"] },
-    { img: "assets/projeto-6.webp", pt: ["Ornamental de mão e pulso", "Detalhes finos que completam o projeto com elegância.", "Tatuagem ornamental de mão e pulso com fases da lua"] },
   ],
 
   /* REGRA: nenhuma foto do carrossel se repete aqui; só o retrato do Vinícius aparece duas vezes (topo e Sobre) */
@@ -72,7 +71,7 @@ const CLIENTE = {
     { img: "assets/galeria-03.webp", pt: "Tatuagem ornamental com lua crescente na nuca" },
     { img: "assets/galeria-04.webp", pt: "Tubarão em preto e cinza nas costas" },
     { img: "assets/galeria-05.webp", pt: "Projeto autoral em vermelho no braço" },
-    { img: "assets/galeria-12.webp", pt: "Vinícius Miranda no estúdio" },
+    { img: "assets/projeto-6.webp", pt: "Tatuagem ornamental de mão e pulso com fases da lua" },
   ],
 
   /* ---------- 6. AVALIAÇÕES DO GOOGLE ---------- */
