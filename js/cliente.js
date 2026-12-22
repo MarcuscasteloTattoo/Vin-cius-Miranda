@@ -48,13 +48,14 @@ const CLIENTE = {
 
   /* ---------- 5. FOTOS ---------- */
   descricaoFotos: {
-    banner: { pt: "Fechamento de braço geométrico autoral de {marca} em {cidade}" },
+    banner: { pt: "Retrato de {artista}, tatuador do {marca} em {cidade}" },
     sobre: { pt: "{artista}, tatuador de projetos geométricos e ornamentais em {cidade}" },
     estudio: { pt: "Sala exclusiva de atendimento do {marca}, região do Horto/Santa Tereza, BH" },
   },
 
   /* carrossel "Projetos recentes": [título, legenda, descrição da foto] */
   projetos: [
+    { img: "assets/trabalho-costas-sentada.webp", pt: ["Ornamental de costas", "Peça simétrica em preto que se abre sobre os ombros.", "Mulher sentada de costas no estúdio, com tatuagem ornamental simétrica em preto nas costas"] },
     { img: "assets/projeto-1.webp", pt: ["Fechamento de braço geométrico", "Hexágonos e mandalas desenhados para acompanhar o braço inteiro.", "Fechamento de braço geométrico com hexágonos e mandalas"] },
     { img: "assets/projeto-2.webp", pt: ["Ornamental de nuca e costas", "Simetria e respiro em um projeto que valoriza as costas.", "Tatuagem ornamental simétrica de nuca e costas"] },
     { img: "assets/projeto-3.webp", pt: ["Mandala geométrica", "Projeto grande com pontilhismo e precisão em cada detalhe.", "Mandala geométrica em projeto grande de coxa"] },
@@ -63,19 +64,14 @@ const CLIENTE = {
     { img: "assets/projeto-6.webp", pt: ["Ornamental de mão e pulso", "Detalhes finos que completam o projeto com elegância.", "Tatuagem ornamental de mão e pulso com fases da lua"] },
   ],
 
+  /* REGRA: nenhuma foto do carrossel se repete aqui; só o retrato do Vinícius aparece duas vezes (topo e Sobre) */
   /* galeria, nesta ordem (a descrição serve para leitores de tela e para a foto ampliada) */
   portfolio: [
-    { img: "assets/galeria-01.webp", pt: "Fechamento de braço geométrico com hexágonos e mandalas" },
-    { img: "assets/galeria-02.webp", pt: "Fechamento de braço geométrico, outro ângulo" },
+    { img: "assets/trabalho-costas.webp", pt: "Tatuagem ornamental simétrica em preto, da nuca ao meio das costas" },
+    { img: "assets/trabalho-feiticeira.webp", pt: "Feiticeira com coroa de galhos segurando um coração, em preto e vermelho no antebraço" },
     { img: "assets/galeria-03.webp", pt: "Tatuagem ornamental com lua crescente na nuca" },
     { img: "assets/galeria-04.webp", pt: "Tubarão em preto e cinza nas costas" },
     { img: "assets/galeria-05.webp", pt: "Projeto autoral em vermelho no braço" },
-    { img: "assets/galeria-06.webp", pt: "Tatuagem ornamental simétrica de nuca e costas" },
-    { img: "assets/galeria-07.webp", pt: "Mandala geométrica em projeto grande de coxa" },
-    { img: "assets/galeria-08.webp", pt: "Tatuagem geométrica blackwork em antebraço" },
-    { img: "assets/galeria-09.webp", pt: "Tatuagem ornamental delicada no colo e esterno" },
-    { img: "assets/galeria-10.webp", pt: "Tatuagem ornamental de mão com fases da lua" },
-    { img: "assets/galeria-11.webp", pt: "Fechamento de braço geométrico do ombro ao punho" },
     { img: "assets/galeria-12.webp", pt: "Vinícius Miranda no estúdio" },
   ],
 

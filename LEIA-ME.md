@@ -9,7 +9,7 @@ Site estático (HTML, CSS e JavaScript puro), sem instalação e sem dependênci
    O nome do artista, a marca e a cidade são escritos uma vez só e entram sozinhos nos textos.
 2. **Fotos em `assets/`**: veja a tabela abaixo.
 3. **`index.html`**, bloco "TROCAR" no topo: título e descrição que aparecem no Google e ao compartilhar o link.
-   Em `og:image`, use o endereço completo (`https://dominio.com/assets/banner.webp`), senão a imagem pode não aparecer no WhatsApp.
+   Em `og:image`, use o endereço completo (`https://dominio.com/assets/topo-vinicius.webp`), senão a imagem pode não aparecer no WhatsApp.
 4. **`favicon.png` e `apple-touch-icon.png`**: ícones da aba e do celular.
 5. **`llms.txt`**: resumo para assistentes de IA. Reescreva com os dados do cliente ou apague.
 6. **Conferência final**: procure pelo nome, cidade e endereço do cliente anterior na pasta.
@@ -18,8 +18,8 @@ Site estático (HTML, CSS e JavaScript puro), sem instalação e sem dependênci
 
 | Foto | Arquivos | Tamanho |
 |---|---|---|
-| Topo, computador | `banner.webp`, `banner-800.webp` | 1000 e 800 px de largura, quase quadrada |
-| Topo, celular | `banner-m832.webp`, `banner-m640.webp` | 832 e 640 px, quadrada |
+| Topo, computador | `topo-vinicius.webp`, `topo-vinicius-800.webp` | 1200 e 800 px de largura, 4:5 |
+| Topo, celular | `topo-vinicius-m1080.webp`, `topo-vinicius-m800.webp` | 1080 e 800 px, quadrada |
 | Sobre | `sobre.webp`, `sobre-640.webp`, `sobre-480.webp` | 800, 640 e 480 px de largura, 4:5 |
 | Estúdio | `estudio.webp`, `estudio-640.webp`, `estudio-480.webp` | 800, 640 e 480 px de largura, 4:5 |
 | Projetos e portfólio | qualquer nome, indicado em `js/cliente.js` | 900×1125, 4:5 |
